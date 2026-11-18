@@ -1,0 +1,585 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* Palette matched to xelerait.com site chrome */
+:root {
+    --xa-navy: #0a1921;
+    --xa-brand: #137077;
+    --xa-brand-deep: #0f5c62;
+    --xa-brand-soft: #e6f3f4;
+    --xa-accent: #6bc048;
+    --xa-paper: #f8fafb;
+    --xa-paper-raised: #ffffff;
+    --xa-ink: #111827;
+    --xa-ink-dim: #4b5563;
+    --xa-ink-faint: #6b7280;
+    --xa-line: #e5e7eb;
+    --xa-amber: #b5742a;
+    --xa-red: #9a3b35;
+    --xa-red-soft: #f6e4e2;
+    --xa-green: #2f6e3f;
+    --xa-green-soft: #e3efe3;
+    --xa-radius: 6px;
+    --xa-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html.kcHtmlClass,
+body.kcBodyClass {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--xa-sans);
+    color: var(--xa-ink);
+    background: var(--xa-paper);
+    -webkit-font-smoothing: antialiased;
+}
+
+body.kcBodyClass {
+    min-height: 100vh;
+}
+
+#root,
+.kcLoginClass {
+    min-height: 100vh;
+}
+
+.xa-shell {
+    display: grid;
+    grid-template-columns: minmax(280px, 1.05fr) minmax(320px, 0.95fr);
+    min-height: 100vh;
+}
+
+.xa-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 90% 70% at 80% 20%, rgba(19, 112, 119, 0.35), transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(107, 192, 72, 0.12), transparent 45%),
+        var(--xa-navy);
+    color: #ffffff;
+    padding: clamp(2rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.xa-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 80%);
+    pointer-events: none;
+}
+
+.xa-brand {
+    position: relative;
+    z-index: 1;
+}
+
+.xa-brand-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem 1rem;
+}
+
+.xa-brand-bar--hero .xa-logo {
+    display: block;
+    width: min(100%, 200px);
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.xa-brand-bar--hero .xa-hospital-logo {
+    display: block;
+    max-height: 56px;
+    max-width: 160px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 0.4rem 0.55rem;
+}
+
+.xa-brand-bar--hero .xa-hospital-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.xa-brand-bar--hero .xa-brand-divider {
+    width: 1px;
+    height: 2rem;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.xa-brand-bar--card {
+    justify-content: center;
+}
+
+.xa-brand-bar--card .xa-hospital-logo {
+    display: block;
+    max-height: 44px;
+    max-width: 140px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.xa-brand-bar--card .xa-hospital-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--xa-ink);
+}
+
+.xa-brand-bar--card .xa-brand-divider {
+    width: 1px;
+    height: 1.75rem;
+    background: var(--xa-line);
+}
+
+.xa-logo {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.xa-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 26rem;
+    margin-top: 3.5rem;
+    animation: xa-fade-up 0.7s ease both;
+}
+
+.xa-hero-copy h1 {
+    margin: 0 0 0.85rem;
+    font-family: var(--xa-sans);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.xa-hero-copy p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 22rem;
+}
+
+@keyframes xa-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.xa-hero-foot {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 3rem;
+}
+
+.xa-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--xa-paper);
+}
+
+.xa-card {
+    width: min(100%, 26.5rem);
+    background: var(--xa-paper-raised);
+    border: 1px solid var(--xa-line);
+    border-radius: 10px;
+    padding: 2rem 1.75rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(10, 25, 33, 0.06);
+    animation: xa-card-in 0.55s ease both;
+}
+
+.xa-card-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.xa-card-logo {
+    display: block;
+    width: min(100%, 180px);
+    height: auto;
+}
+
+@keyframes xa-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.xa-card-kicker {
+    font-size: 0.78rem;
+    color: var(--xa-ink-faint);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+    text-align: center;
+}
+
+#kc-page-title,
+.xa-card h1#kc-page-title {
+    margin: 0 0 1.35rem;
+    font-family: var(--xa-sans);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--xa-ink);
+    letter-spacing: -0.02em;
+    text-align: center;
+}
+
+#kc-header {
+    display: none;
+}
+
+.kcFormHeaderClass {
+    margin-bottom: 0.25rem;
+}
+
+.kcFormGroupClass {
+    margin-bottom: 1rem;
+}
+
+.kcLabelClass {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--xa-ink-dim);
+}
+
+.kcInputClass,
+input.kcInputClass {
+    width: 100%;
+    appearance: none;
+    border: 1px solid var(--xa-line);
+    background: #fff;
+    border-radius: var(--xa-radius);
+    padding: 0.72rem 0.85rem;
+    font: inherit;
+    font-size: 0.98rem;
+    color: var(--xa-ink);
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.kcInputClass:focus,
+input.kcInputClass:focus {
+    outline: none;
+    border-color: var(--xa-brand);
+    box-shadow: 0 0 0 3px rgba(19, 112, 119, 0.18);
+}
+
+.kcInputGroup {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+}
+
+.kcInputGroup .kcInputClass {
+    flex: 1;
+}
+
+.kcFormPasswordVisibilityButtonClass {
+    border: 1px solid var(--xa-line);
+    background: var(--xa-brand-soft);
+    color: var(--xa-brand);
+    border-radius: var(--xa-radius);
+    padding: 0 0.85rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.kcFormPasswordVisibilityButtonClass:hover {
+    background: #d7ecee;
+}
+
+.kcFormSettingClass {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.88rem;
+}
+
+.kcFormSettingClass label {
+    color: var(--xa-ink-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.kcFormOptionsWrapperClass a,
+#kc-registration a,
+#try-another-way {
+    color: var(--xa-brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.kcFormOptionsWrapperClass a:hover,
+#kc-registration a:hover,
+#try-another-way:hover {
+    text-decoration: underline;
+}
+
+.kcButtonClass,
+input.kcButtonClass {
+    appearance: none;
+    border: none;
+    border-radius: var(--xa-radius);
+    padding: 0.85rem 1rem;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        background 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.kcButtonPrimaryClass,
+input.kcButtonPrimaryClass {
+    width: 100%;
+    background: var(--xa-brand);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(19, 112, 119, 0.22);
+}
+
+.kcButtonPrimaryClass:hover:not(:disabled),
+input.kcButtonPrimaryClass:hover:not(:disabled) {
+    background: var(--xa-brand-deep);
+    transform: translateY(-1px);
+}
+
+.kcButtonPrimaryClass:disabled,
+input.kcButtonPrimaryClass:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+.kcButtonDefaultClass,
+input.kcButtonDefaultClass {
+    width: 100%;
+    margin-top: 0.75rem;
+    background: transparent;
+    border: 1px solid var(--xa-line);
+    color: var(--xa-ink-dim);
+}
+
+.kcInputErrorMessageClass,
+#input-error {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--xa-red);
+    font-size: 0.84rem;
+}
+
+.kcAlertClass {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    border-radius: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+}
+
+.alert-error,
+.pf-m-danger {
+    background: var(--xa-red-soft);
+    border-color: #e7c4c0;
+    color: var(--xa-red);
+}
+
+.alert-success,
+.pf-m-success {
+    background: var(--xa-green-soft);
+    border-color: #c5dbc8;
+    color: var(--xa-green);
+}
+
+.alert-warning,
+.pf-m-warning {
+    background: #f7e9d7;
+    border-color: #e8d0ae;
+    color: var(--xa-amber);
+}
+
+.alert-info,
+.pf-m-info {
+    background: var(--xa-brand-soft);
+    border-color: #c5d8d1;
+    color: var(--xa-brand);
+}
+
+#kc-social-providers {
+    margin-top: 1.25rem;
+}
+
+#kc-social-providers hr {
+    border: none;
+    border-top: 1px solid var(--xa-line);
+    margin: 1.1rem 0;
+}
+
+#kc-social-providers h2 {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--xa-ink-dim);
+}
+
+.kcFormSocialAccountListClass {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.kcFormSocialAccountListButtonClass {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: var(--xa-radius);
+    border: 1px solid var(--xa-line);
+    background: #fff;
+    color: var(--xa-ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.kcFormSocialAccountListButtonClass:hover {
+    border-color: var(--xa-brand);
+    background: var(--xa-brand-soft);
+}
+
+#kc-info {
+    margin-top: 1.1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--xa-ink-dim);
+}
+
+.kcLocaleMainClass {
+    margin-bottom: 0.75rem;
+    text-align: right;
+}
+
+.kcLocaleDropDownClass button {
+    border: 1px solid var(--xa-line);
+    background: #fff;
+    border-radius: 999px;
+    padding: 0.3rem 0.7rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--xa-ink-dim);
+    cursor: pointer;
+}
+
+.kcLocaleListClass {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0.35rem;
+    border: 1px solid var(--xa-line);
+    border-radius: 0.55rem;
+    background: #fff;
+}
+
+.kcLocaleItemClass {
+    display: block;
+    padding: 0.35rem 0.55rem;
+    color: var(--xa-ink);
+    text-decoration: none;
+    border-radius: 0.35rem;
+    font-size: 0.85rem;
+}
+
+.kcLocaleItemClass:hover {
+    background: var(--xa-brand-soft);
+}
+
+@media (max-width: 860px) {
+    .xa-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .xa-hero {
+        min-height: auto;
+        padding-bottom: 2rem;
+    }
+
+    .xa-hero-copy {
+        margin-top: 1.75rem;
+    }
+
+    .xa-hero-copy h1 {
+        font-size: 1.85rem;
+    }
+
+    .xa-hero-foot {
+        margin-top: 1.5rem;
+    }
+
+    .xa-panel {
+        padding: 1.25rem;
+        align-items: flex-start;
+    }
+
+    .xa-card {
+        border-radius: 0.85rem;
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xa-hero::before,
+    .xa-dest,
+    .xa-card {
+        animation: none;
+    }
+}

@@ -1,0 +1,11 @@
+# Local secrets / hospital-specific env (keep *.example)
+.env
+**/.env
+**/*.local.env
+hospital-*.env
+!hospital-onboarding/hospital.env.example
+
+# Theme build artifacts / deps
+theme/node_modules/
+theme/dist/
+# Keep published JAR under docker/providers and theme/dist_keycloak if present

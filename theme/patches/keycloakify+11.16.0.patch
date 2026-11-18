@@ -1,0 +1,15 @@
+diff --git a/node_modules/keycloakify/src/bin/keycloakify/generateFtl/kcContextDeclarationTemplate.ftl b/node_modules/keycloakify/src/bin/keycloakify/generateFtl/kcContextDeclarationTemplate.ftl
+index e12e78e..1cd3d96 100644
+--- a/node_modules/keycloakify/src/bin/keycloakify/generateFtl/kcContextDeclarationTemplate.ftl
++++ b/node_modules/keycloakify/src/bin/keycloakify/generateFtl/kcContextDeclarationTemplate.ftl
+@@ -416,8 +416,8 @@ function decodeHtmlEntities(htmlStr){
+                     key == "entity" &&
+                     areSamePath(path, ["user"])
+                 ) || (
+-                    key == "attributes" &&
+-                    areSamePath(path, ["realm"])
++                    areSamePath(path, ["realm", "attributes"]) &&
++                    !["loginLogoUrl"]?seq_contains(key)
+                 ) || (
+                     xKeycloakify.pageId == "index.ftl" &&
+                     xKeycloakify.themeType == "account" &&
