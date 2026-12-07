@@ -5,6 +5,10 @@
 hospital-*.env
 !hospital-onboarding/hospital.env.example
 
+# Python
+__pycache__/
+.pytest_cache/
+
 # Theme build artifacts / deps
 theme/node_modules/
 theme/dist/

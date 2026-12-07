@@ -1,0 +1,4 @@
+username,email,first_name,last_name,personas
+dr.rao,ravi.rao@hospital.example,Ravi,Rao,doctor
+n.iyer,priya.iyer@hospital.example,Priya,Iyer,nurse
+k.menon,kavya.menon@hospital.example,Kavya,Menon,insurance-claims-manager;billing-counter

@@ -34,8 +34,34 @@ chmod +x scripts/onboard-hospital.sh scripts/sync-kc-personas-to-orgdb.sh
 ./scripts/onboard-hospital.sh ./hospital-<slug>.env
 ```
 
-3. Hospital IT assigns users to groups `persona-doctor`, etc. in Admin Console
-   (Groups → Members, or Users → Groups).
+3. Add employees and assign personas — either in the Admin Console
+   (Groups → Members, or Users → Groups) or with the `employee_admin` CLI,
+   which calls the Keycloak Admin REST API:
+
+```bash
+pip install -r employee_admin/requirements.txt
+
+# one employee (--temp-password prints a one-time password; --invite emails a set-password link)
+python -m employee_admin --env ./hospital-<slug>.env add \
+  --username dr.rao --email ravi.rao@hospital.example \
+  --first-name Ravi --last-name Rao --persona doctor --temp-password
+
+# many employees from CSV (see employee_admin/employees.example.csv; personas separated by ;)
+python -m employee_admin --env ./hospital-<slug>.env bulk employees.csv --dry-run
+python -m employee_admin --env ./hospital-<slug>.env bulk employees.csv --invite
+
+# change / inspect
+python -m employee_admin --env ./hospital-<slug>.env set-persona dr.rao doctor
+python -m employee_admin --env ./hospital-<slug>.env remove-persona dr.rao nurse
+python -m employee_admin --env ./hospital-<slug>.env disable dr.rao
+python -m employee_admin --env ./hospital-<slug>.env show dr.rao
+python -m employee_admin personas
+```
+
+   Re-running `add`/`bulk` is safe: existing users are reused, personas are
+   added, and their credentials are left alone. Auth uses `KC_CLIENT_ID` +
+   `KC_CLIENT_SECRET` (realm service account) when set, otherwise the master
+   `KC_ADMIN_*` credentials. Tests: `python -m pytest employee_admin/tests -q`.
 
 4. Sync to org DB (when DB is reachable):
 
