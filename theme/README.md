@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Opens a mocked `login.ftl` page (no Keycloak required).
+Opens a mocked `login.ftl` page (no Keycloak required), including a **Continue with Google** button for local UI preview. On a real Keycloak realm the same button appears when an IdP with alias `google` is enabled; `loginUrl` then comes from Keycloak.
 
 Optional Storybook:
 

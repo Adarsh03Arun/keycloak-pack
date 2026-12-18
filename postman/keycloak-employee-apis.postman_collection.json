@@ -1,0 +1,327 @@
+{
+  "info": {
+    "name": "Keycloak Employee Admin APIs (hospital realm)",
+    "description": "Realm-scoped Keycloak Admin REST API calls used by employee_admin: create a hospital employee, map them to a persona group, and manage their account. Fill client_secret in the collection variables, then run the requests in order (or use the Collection Runner).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://8.234.120.188:8080" },
+    { "key": "realm", "value": "hospital-qa" },
+    { "key": "client_id", "value": "employee-admin" },
+    { "key": "client_secret", "value": "" },
+    { "key": "username", "value": "dr.postman" },
+    { "key": "email", "value": "dr.postman@qa.example" },
+    { "key": "first_name", "value": "Dr" },
+    { "key": "last_name", "value": "Postman" },
+    { "key": "persona", "value": "doctor" },
+    { "key": "temp_password", "value": "Welcome@12345" },
+    { "key": "token", "value": "" },
+    { "key": "user_id", "value": "" },
+    { "key": "group_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 Get access token (service account)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('token', body.access_token);",
+              "pm.test('token expires_in present', () => pm.expect(body.expires_in).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "{{client_id}}" },
+            { "key": "client_secret", "value": "{{client_secret}}" }
+          ]
+        },
+        "url": "{{base_url}}/realms/{{realm}}/protocol/openid-connect/token"
+      }
+    },
+    {
+      "name": "02 List persona groups",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const names = pm.response.json().map(g => g.name).filter(n => n.startsWith('persona-'));",
+              "console.log(names);",
+              "pm.test('persona groups exist', () => pm.expect(names.length).to.be.above(0));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/realms/{{realm}}/groups?search=persona-&max=100",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "realms", "{{realm}}", "groups"],
+          "query": [
+            { "key": "search", "value": "persona-" },
+            { "key": "max", "value": "100" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 Create employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created (409 = already exists, run 04 to get the id)', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));",
+              "const loc = pm.response.headers.get('Location');",
+              "if (loc) { pm.collectionVariables.set('user_id', loc.split('/').pop()); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"email\": \"{{email}}\",\n  \"firstName\": \"{{first_name}}\",\n  \"lastName\": \"{{last_name}}\",\n  \"enabled\": true,\n  \"emailVerified\": false\n}"
+        },
+        "url": "{{base_url}}/admin/realms/{{realm}}/users"
+      }
+    },
+    {
+      "name": "04 Find employee by username",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const users = pm.response.json();",
+              "pm.test('user found', () => pm.expect(users.length).to.eql(1));",
+              "if (users.length) { pm.collectionVariables.set('user_id', users[0].id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/realms/{{realm}}/users?username={{username}}&exact=true",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "realms", "{{realm}}", "users"],
+          "query": [
+            { "key": "username", "value": "{{username}}" },
+            { "key": "exact", "value": "true" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 Set temporary password",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"password\",\n  \"value\": \"{{temp_password}}\",\n  \"temporary\": true\n}"
+        },
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}/reset-password"
+      }
+    },
+    {
+      "name": "06 Look up persona group id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const name = 'persona-' + pm.collectionVariables.get('persona');",
+              "const match = pm.response.json().find(g => g.name === name);",
+              "pm.test(name + ' exists', () => pm.expect(match).to.not.be.undefined);",
+              "if (match) { pm.collectionVariables.set('group_id', match.id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/admin/realms/{{realm}}/groups?search=persona-{{persona}}&exact=true",
+          "host": ["{{base_url}}"],
+          "path": ["admin", "realms", "{{realm}}", "groups"],
+          "query": [
+            { "key": "search", "value": "persona-{{persona}}" },
+            { "key": "exact", "value": "true" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "07 Assign persona to employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}/groups/{{group_id}}"
+      }
+    },
+    {
+      "name": "08 List employee personas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const names = pm.response.json().map(g => g.name);",
+              "console.log(names);",
+              "pm.test('has persona-' + pm.collectionVariables.get('persona'), () => pm.expect(names).to.include('persona-' + pm.collectionVariables.get('persona')));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}/groups"
+      }
+    },
+    {
+      "name": "09 Disable employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"enabled\": false }" },
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}"
+      }
+    },
+    {
+      "name": "10 Enable employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"enabled\": true }" },
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}"
+      }
+    },
+    {
+      "name": "11 Remove persona from employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('204 No Content', () => pm.response.to.have.status(204));"]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}/groups/{{group_id}}"
+      }
+    },
+    {
+      "name": "12 Negative: other realm is forbidden",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('token from this realm cannot read another realm', () => pm.expect(pm.response.code).to.be.oneOf([401, 403]));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/admin/realms/master/users?max=1"
+      }
+    },
+    {
+      "name": "13 Cleanup: delete employee",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('204 No Content', () => pm.response.to.have.status(204));",
+              "pm.collectionVariables.set('user_id', '');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/admin/realms/{{realm}}/users/{{user_id}}"
+      }
+    }
+  ]
+}

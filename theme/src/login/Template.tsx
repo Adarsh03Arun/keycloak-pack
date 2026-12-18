@@ -59,7 +59,6 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
 
                 <div className="xa-hero-copy">
                     <h1>Sign in</h1>
-                    <p>Use your organization account to continue.</p>
                 </div>
 
                 <p className="xa-hero-foot">Secure sign-in</p>
@@ -124,6 +123,7 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                                     />
                                 </div>
                             )}
+                            {socialProvidersNode}
                             {children}
                             {auth !== undefined && auth.showTryAnotherWayLink && (
                                 <form id="kc-select-try-another-way-form" action={url.loginAction} method="post">
@@ -143,7 +143,6 @@ export default function Template(props: TemplateProps<KcContext, I18n>) {
                                     </div>
                                 </form>
                             )}
-                            {socialProvidersNode}
                             {displayInfo && (
                                 <div id="kc-info" className={kcClsx("kcSignUpClass")}>
                                     <div id="kc-info-wrapper" className={kcClsx("kcInfoAreaWrapperClass")}>

@@ -77,6 +77,7 @@ Keycloak is SoR for persona membership; org DB is SoR for the permission matrix.
 |---|---|
 | `docs/keycloak-setup.md` | VM / Postgres / first-start notes |
 | `docs/keycloak-ops-notes.md` | Ops quirks (theme, SSL, logo, personas) |
+| `docs/racc-auth-sso-and-user-apis.md` | Glossary of params/flags; RACC auth + SSO checklist; Admin APIs to create users |
 | `hospital-onboarding/DECISION.md` | Personas in KC groups; permissions in org DB |
 
 ## Not included on purpose

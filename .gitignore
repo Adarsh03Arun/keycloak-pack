@@ -4,6 +4,8 @@
 **/*.local.env
 hospital-*.env
 !hospital-onboarding/hospital.env.example
+engineering-team.csv
+
 
 # Python
 __pycache__/

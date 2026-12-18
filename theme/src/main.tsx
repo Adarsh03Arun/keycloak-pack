@@ -18,6 +18,20 @@ if (import.meta.env.DEV && !window.kcContext) {
                 loginWithEmailAllowed: true,
                 registrationEmailAsUsername: false,
                 password: true
+            },
+            // Local preview only — real Keycloak fills this when IdP "google" is enabled.
+            social: {
+                displayInfo: true,
+                providers: [
+                    {
+                        alias: "google",
+                        providerId: "google",
+                        displayName: "Google",
+                        loginUrl: "#google-sign-in-preview",
+                        iconClasses: "fa fa-google",
+                        guiOrder: "1"
+                    }
+                ]
             }
         }
     });
